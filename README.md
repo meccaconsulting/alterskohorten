@@ -6,7 +6,7 @@ und Zeitreihen-Karten.
 
 | Datei | Inhalt |
 |---|---|
-| `index.html` | **vereinfachte Fassung (Version 2)** — Fokus auf M1/M2/M3, Archiv eingeklappt; Tabs „Entwicklung“ und „Karten“ |
+| `index.html` | **vereinfachte Fassung (Version 2)** — Kern M1 Regionaler Trend (früher M2) und M2 Jahrgangsmodell (früher M3), Einwohnerzahl als Bandbreite (NÖ-Gemeindeprognose ↔ bisherige Entwicklung), Archiv A1–A5 und M2a eingeklappt; Tabs „Entwicklung“ und „Karten“ |
 | `version1.html` | bisherige kombinierte Fassung (Version 1) mit allen Szenarien gleichrangig |
 | `trends.html` | nur der Trend-/Szenario-Explorer |
 | `karten.html` | nur die interaktiven Karten (Jahres-Slider 2011–2040) |
