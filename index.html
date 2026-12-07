@@ -474,7 +474,7 @@ function fmtInt(x){ return Math.round(x).toLocaleString(deAT); }
 function fmtPct(x){ return x.toLocaleString(deAT,{minimumFractionDigits:1,maximumFractionDigits:1})+" %"; }
 function fmtVal(x,k){ return k==="pct"?fmtPct(x):fmtInt(x); }
 function rnd100(x){ return Math.round(x/100)*100; }
-function gemByGkz(k){ for(var i=0;i<GEMS.length;i++) if(GEMS[i].gkz===k) return GEMS[i]; return null; }
+function gemByGkz(k){ for(var i=0;i<GEMS.length;i++) if(String(GEMS[i].gkz)===String(k)) return GEMS[i]; return null; }
 
 /* ------- Pooling ------- */
 function zeros(n){ var a=new Array(n); for(var i=0;i<n;i++) a[i]=0; return a; }
@@ -774,11 +774,11 @@ function renderGebiet(){
   GEMS.forEach(function(g){ h+='<option value="'+g.gkz+'">'+g.name+'</option>'; });
   h+='</optgroup>';
   if(v==="custom") h+='<option value="custom">'+(state.sel.length?state.sel.length+" Gemeinden zusammengefasst":"keine Gemeinde gewählt")+'</option>';
-  gsel.innerHTML=h; gsel.value=v;
+  gsel.innerHTML=h; gsel.value=String(v);
 }
 gsel.addEventListener("change",function(){
   var v=gsel.value;
-  if(v==="all") state.sel=ALLG.slice(); else if(v!=="custom") state.sel=[v];
+  if(v==="all") state.sel=ALLG.slice(); else if(v!=="custom"){ var g=gemByGkz(v); if(g) state.sel=[g.gkz]; }
   save(); renderAll();
 });
 function renderPicker(){
